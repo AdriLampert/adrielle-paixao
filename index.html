@@ -119,7 +119,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .viewer button:hover{background:var(--branco);color:var(--tinta)}
 
 /* Fechamento e rodapé */
-.f-cta{background:var(--cacau);color:var(--branco);text-align:center;padding-block:var(--section)}
+.f-cta{background:linear-gradient(rgba(139,96,80,.86),rgba(139,96,80,.86)),url("media/cta-bg.jpg") center/cover no-repeat,var(--cacau);color:var(--branco);text-align:center;padding-block:var(--section)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-4);border-radius:999px;font-size:15px;letter-spacing:.06em;transition:background .25s,color .25s}
 .btn-solid{background:var(--branco);color:var(--cacau-texto)}
 .btn-solid:hover{background:var(--rosa);color:var(--tinta)}
@@ -265,9 +265,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <script>
 const PROJECTS = [
   { id:'agafarma', nome:'Agafarma', tipo:'Social media', papel:'Designer na Agência Toyz', periodo:'2025—2026', entregas:'Posts, carrosséis e KVs de campanha',
-    resumo:'Desdobramento da identidade visual e de KVs para campanhas de vendas da rede de farmácias, em peças digitais e impressas. Pela agência, também atendi a Univates.',
+    resumo:'Desdobramento da identidade visual e de KVs para campanhas de vendas da rede de farmácias, em peças digitais e impressas.',
     link:'https://www.instagram.com/redeagafarma/', linkLabel:'Ver @redeagafarma no Instagram',
     imgs:[['aga-protetor-facial','Capa de carrossel sobre protetor facial'],['aga-protetor','Post do protetor solar FPS 60'],['aga-cabelo','Carrossel sobre cuidados com o cabelo'],['aga-energy','Post do energético Upper Energy'],['aga-bronzeado','Post sobre o pós-sol Renagge Solar']] },
+  { id:'univates', nome:'Univates', tipo:'Social media', papel:'Designer na Agência Toyz', periodo:'2025—2026', entregas:'KVs de campanha, Captação, Laboratório e Institucional',
+    resumo:'Desdobramento de identidade visual e de KVs para campanhas de vendas da Universidade do Vale do Taquari (Univates), em peças digitais e impressas. Atendendo também diversas áreas de serviços da instituição, como campanhas de captação, laboratorial e institucional.',
+    link:'https://www.instagram.com/univates/', linkLabel:'Ver @univates no Instagram',
+    imgs:[['univates-01','Unianálises: único laboratório do Brasil com nota 10 do MAPA'],['univates-02','Unianálises: a legislação mudou e o chocolate pode não ser mais o mesmo'],['univates-03','Laboratório Univates: convite para o Encontro de Secretárias 2026'],['univates-04','Unianálises: a própria embalagem pode contaminar o medicamento'],['univates-05','Feira de Cursos Univates: mais de 15 atividades de humanas e gestão'],['univates-06','Feira de Cursos Univates: o momento de encontrar o seu futuro'],['univates-07','Feira de Cursos Univates: um spoiler do seu futuro'],['univates-08','Feira de Cursos Univates: evento gratuito em 1º de outubro'],['univates-09','Univates entre as 10 melhores universidades do Rio Grande do Sul'],['univates-10','Curso de inglês Univates: colocou como meta fazer um curso este ano?'],['univates-11','Curso de inglês Univates: uma noite por semana é o suficiente'],['univates-12','Curso de inglês Univates: última chamada']] },
   { id:'higicop', nome:'Higicop', tipo:'Marketing', papel:'Analista de marketing', periodo:'2024—2026', entregas:'Social media, Google Ads e catálogo',
     resumo:'Social media, design e tráfego pago no Google Ads para uma distribuidora de limpeza e higiene. Participei da revitalização da marca e fiz o catálogo completo, da diagramação ao arquivo para a gráfica.',
     link:'https://drive.google.com/file/d/13yE9b4ecXrx_w9_XkJ87xK4W_lY6zGtz/view?usp=sharing', linkLabel:'Ver o catálogo completo (PDF)',
