@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrielle Paixão — Portfólio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#5E3F35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta do modelo de referência */
+  --rosa:#FFC0CB; --rosa-claro:#F7CDD0; --cacau:#8B6050; --branco:#FFFFFF;
+  --cacau-texto:#6E4A3E; --tinta:#3B2A26; --fio:#EBD3D5; --rodape:#5E3F35;
+  --script:"Allura",cursive; --serif:"Cormorant Garamond",Georgia,serif; --body:"Jost",system-ui,sans-serif;
+  /* Escala 8pt (claude/diretrizes-ui-espacamento-8pt.md) */
+  --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:32px;
+  --space-6:40px; --space-7:48px; --space-8:64px; --space-9:80px; --space-10:96px;
+  --gutter:var(--space-5); --section:var(--space-10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--branco);color:var(--tinta);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cacau);outline-offset:4px;border-radius:4px}
+.wrap{padding-inline:var(--gutter)}
+.inner{width:100%}
+.serif{font-family:var(--serif);font-weight:400}
+.script{font-family:var(--script);font-weight:400;line-height:1}
+.label{font-family:var(--body);font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}
+.muted{color:var(--cacau-texto)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h-sec{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,56px);text-transform:uppercase;letter-spacing:.06em;line-height:1}
+.h-sm{font-size:clamp(28px,2.8vw,40px)}
+.ulink{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor}
+.ulink:hover{color:var(--cacau)}
+
+
+/* Hero */
+.hero{background:var(--rosa-claro);overflow:hidden}
+.hero-stage{display:flex;justify-content:center;align-items:center;gap:var(--space-7);padding-top:var(--space-8)}
+.arch{flex:none;width:min(320px,64vw);aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--rosa);border:8px solid var(--branco)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-script{align-self:flex-end;font-family:var(--script);font-size:clamp(48px,5.4vw,84px);color:var(--cacau);line-height:1;padding-bottom:var(--space-6)}
+.hero h1{margin-top:var(--space-5);text-align:center;font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:.9;font-size:clamp(48px,8.4vw,128px)}
+.hero-links{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-2);padding-block:var(--space-5) var(--space-7)}
+.hl-pill{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 var(--space-4);border:1px solid var(--tinta);border-radius:999px;font-size:15px;letter-spacing:.04em;transition:background .25s,color .25s,border-color .25s}
+.hl-pill svg{transition:transform .3s ease}
+.hl-pill:hover{background:var(--tinta);color:var(--branco)}
+.hl-pill:hover svg{transform:translate(2px,-2px)}
+
+
+/* Trabalhos */
+.sec-head{display:flex;justify-content:center;text-align:center;align-items:baseline;flex-wrap:wrap;gap:var(--space-3);padding-bottom:var(--space-5);border-bottom:1px solid var(--cacau);margin-bottom:var(--space-5)}
+.proj{overflow:hidden;background:var(--bg,var(--rosa-claro));padding-block:var(--space-8) var(--space-5)}
+
+.proj-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.proj-head h3{margin-top:var(--space-2);font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:.95;text-transform:uppercase;letter-spacing:.03em}
+.proj-sum{margin:var(--space-4) auto 0;font-family:var(--body);font-weight:400;font-size:18px;line-height:1.7;max-width:62ch;color:var(--tinta)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-4)}
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--space-3);border-radius:999px;border:1px solid rgba(110,74,62,.3);color:var(--cacau-texto);font-size:13px;font-weight:400;line-height:1.2}
+.tag.hi{border-color:rgba(110,74,62,.55)}
+.still{display:flex;justify-content:center;padding:var(--space-7) var(--gutter) var(--space-5)}
+.still img{width:min(720px,100%);height:auto;border-radius:16px;background:var(--branco);cursor:zoom-in}
+.still button{padding:0}
+.proj-foot:empty{display:none}
+.proj-foot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:var(--space-3) var(--space-5)}
+
+/* Serviços */
+.svc-sec{padding-block:0 var(--section)}
+#trabalhos{padding-top:var(--section)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-7)}
+.svc-card{display:flex;flex-direction:column;gap:var(--space-2);background:var(--rodape);color:#F3E1E2;border-radius:16px;padding:var(--space-4);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.svc-card:hover{transform:translateY(-8px)}
+.svc-card h3{font-family:var(--script);font-weight:400;font-size:40px;line-height:1;color:var(--branco)}
+.svc-card p{font-size:15px;line-height:1.5}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-9);align-items:end}
+.tl{display:grid;grid-template-columns:128px minmax(0,1fr);gap:var(--space-4);padding-block:var(--space-3);border-top:1px solid var(--fio)}
+.tl:last-child{border-bottom:1px solid var(--fio)}
+
+/* Carrossel em faixa contínua, no movimento do rodapé do Dribbble */
+.marquee{position:relative;overflow:hidden;margin-top:var(--space-5);padding-block:var(--space-5) var(--space-5)}
+.marquee-track{display:flex;width:max-content;animation:marquee var(--dur,40s) linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;gap:var(--space-5);padding-right:var(--space-5)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee.rev .marquee-track{animation-direction:reverse}
+.m-item{position:relative;flex:none;height:min(400px,56vh);display:block;padding:0}
+.m-item .stack{position:absolute;inset:0;border-radius:16px;pointer-events:none}
+.m-item .stack::before,.m-item .stack::after{content:"";position:absolute;inset:0;border-radius:16px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.m-item .stack::before{background:var(--c1,var(--rosa));transform:translate(6px,6px) rotate(1.5deg)}
+.m-item .stack::after{background:var(--c2,var(--rosa-claro));transform:translate(-4px,10px) rotate(-1.5deg)}
+.m-item:hover .stack::before,.m-item:focus-visible .stack::before{transform:translate(18px,12px) rotate(5deg)}
+.m-item:hover .stack::after,.m-item:focus-visible .stack::after{transform:translate(-14px,18px) rotate(-5deg)}
+.m-item img{position:relative;height:100%;width:auto;border-radius:16px;background:var(--branco);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.m-item:hover img,.m-item:focus-visible img{transform:translateY(-8px)}
+.m-controls{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.m-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:40px;padding:0 var(--space-3);border:1px solid var(--tinta);border-radius:999px;font-size:14px;letter-spacing:.06em;transition:background .25s,color .25s}
+.m-btn:hover{background:var(--tinta);color:var(--branco)}
+
+/* Visualizador */
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(59,42,38,.86);display:none;align-items:center;justify-content:center;padding:var(--space-8) var(--space-5)}
+.viewer.open{display:flex}
+.viewer img{max-height:100%;max-width:100%;border-radius:10px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.viewer button{position:absolute;color:var(--branco);min-width:48px;min-height:48px;border:1px solid rgba(255,255,255,.6);border-radius:999px;display:flex;align-items:center;justify-content:center}
+.viewer .v-close{top:var(--space-4);right:var(--space-4)}
+.viewer .v-prev{left:var(--space-4);top:50%;transform:translateY(-50%)}
+.viewer .v-next{right:var(--space-4);top:50%;transform:translateY(-50%)}
+.viewer button:hover{background:var(--branco);color:var(--tinta)}
+
+/* Fechamento e rodapé */
+.f-cta{background:var(--cacau);color:var(--branco);text-align:center;padding-block:var(--section)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-4);border-radius:999px;font-size:15px;letter-spacing:.06em;transition:background .25s,color .25s}
+.btn-solid{background:var(--branco);color:var(--cacau-texto)}
+.btn-solid:hover{background:var(--rosa);color:var(--tinta)}
+.btn-line{border:1px solid var(--branco);color:var(--branco)}
+.btn-line:hover{background:var(--branco);color:var(--cacau-texto)}
+.contact{background:var(--rodape);color:#FBEFF0;padding-block:var(--space-8) var(--space-5)}
+.f-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-7);align-items:start}
+.f-col{display:flex;flex-direction:column;gap:var(--space-2)}
+.f-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F0C9CD}
+.f-link{font-size:15px;letter-spacing:.06em}
+.f-link:hover{color:var(--rosa)}
+.f-legal{margin-top:var(--space-7);display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:var(--space-3)}
+
+@media (max-width:900px){
+  :root{--gutter:var(--space-3);--section:var(--space-8)}
+  .hero-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);max-width:360px;margin:0 auto}
+  .hl-pill{justify-content:center;padding:0 var(--space-3)}
+  .hero-stage{flex-direction:column;align-items:center;gap:var(--space-2);padding-top:var(--space-5)}
+  .hero-script{align-self:center;font-size:48px;padding-bottom:0}
+  .hero-script.s2{order:3}
+  .hero h1{margin-top:var(--space-4)}
+  .about,.f-cols{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .m-item{height:300px}
+  .proj{padding-top:var(--space-7)}
+}
+@media (max-width:700px){
+  .f-cols{justify-items:center;text-align:center}
+  .f-col{align-items:center}
+  .f-col > div{justify-content:center}
+  .f-legal{flex-direction:column;align-items:center;text-align:center;gap:var(--space-2)}
+  .svc-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee{overflow-x:auto}
+  .marquee-track{animation:none}
+  .marquee-group[aria-hidden="true"]{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .arch img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+}
+</style>
+</head>
+<body>
+
+
+<main id="home">
+  <section id="topo" class="hero" aria-label="Apresentação">
+    <div class="hero-stage wrap">
+      <span class="hero-script s1" aria-hidden="true">Adrielle</span>
+      <div class="arch"><img src="media/retrato.jpg" alt="Retrato de Adrielle Paixão"></div>
+      <span class="hero-script s2" aria-hidden="true">Paixão</span>
+    </div>
+    <h1 class="wrap">Designer &amp;<br>Marketing</h1>
+    <div class="hero-links wrap">
+      <a class="hl-pill" href="https://www.linkedin.com/in/adrielle-paixao">LinkedIn<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      <a class="hl-pill" href="https://medium.com/@coffeenmangos">Medium<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      <a class="hl-pill" href="https://www.instagram.com/coffeenmangos/">Instagram<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      <a class="hl-pill" href="https://wa.me/5521990225337">WhatsApp<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    </div>
+  </section>
+
+  <section id="sobre" class="wrap" aria-labelledby="sobre-t" style="padding-block:var(--section)">
+    <div class="inner about">
+      <div>
+        <p class="script" style="font-size:64px;color:var(--cacau)">sobre mim</p>
+        <h2 id="sobre-t" class="serif" style="margin-top:var(--space-2);font-size:clamp(30px,3.4vw,48px);line-height:1.12">Sou Adrielle, formada em Marketing pelo IBMR, e quero revitalizar marcas unindo inovação e estratégia.</h2>
+        <p class="muted" style="margin-top:var(--space-4);font-size:17px;line-height:1.7;max-width:60ch">Desde cedo trabalho com criação de conteúdo, copywriting e edição de vídeo e imagem. Busco oportunidades diversas, sempre focada em entregar resultados organizados e de qualidade.</p>
+        <a class="ulink" href="https://www.canva.com/design/DAGxeYB3RG0/vaacAe-FSQ6FFInVsWMeDQ/edit" style="margin-top:var(--space-4);font-size:17px">Ver currículo completo</a>
+      </div>
+      <ol>
+        <li class="tl"><span class="label muted" style="font-size:12px">2025—2026</span><span>Designer, Agência Toyz</span></li>
+        <li class="tl"><span class="label muted" style="font-size:12px">2024—2026</span><span>Analista de marketing, Higicop</span></li>
+        <li class="tl"><span class="label muted" style="font-size:12px">2024—2025</span><span>Projeto autoral, Coffee n' Mangos</span></li>
+        <li class="tl"><span class="label muted" style="font-size:12px">2022—2024</span><span>Analista de e-commerce, BCast Shop</span></li>
+        <li class="tl"><span class="label muted" style="font-size:12px">2022</span><span>Videomaker, Madame Surtô</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="servicos" class="svc-sec" aria-labelledby="serv-t">
+    <div class="wrap"><div class="inner">
+      <div style="text-align:center">
+        <h2 id="serv-t" class="h-sec" style="font-size:clamp(44px,5vw,72px)">Serviços</h2>
+      </div>
+      <div class="svc-grid" id="svc"></div>
+    </div></div>
+  </section>
+
+  <section id="trabalhos" aria-labelledby="trab-t">
+    <div class="wrap"><div class="inner">
+      <div class="sec-head">
+        <h2 id="trab-t" class="h-sec h-sm">Trabalhos</h2>
+      </div>
+    </div></div>
+    <div id="projects"></div>
+  </section>
+</main>
+
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <img id="v-img" src="" alt="">
+  <button type="button" class="v-close" id="v-close" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  <button type="button" class="v-prev" id="v-prev" aria-label="Imagem anterior"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  <button type="button" class="v-next" id="v-next" aria-label="Próxima imagem"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+</div>
+
+<section class="f-cta" aria-label="Contato">
+  <div class="wrap">
+    <p class="script" style="font-size:clamp(56px,8vw,112px);color:var(--rosa)">Vamos criar algo juntos?</p>
+    <div style="margin-top:var(--space-6);display:flex;justify-content:center;flex-wrap:wrap;gap:var(--space-2)">
+      <a class="btn btn-solid" href="https://wa.me/5521990225337">Pedir orçamento no WhatsApp</a>
+      <a class="btn btn-line" href="mailto:padrielle63@gmail.com">Enviar e-mail</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contato" class="contact">
+  <div class="wrap"><div class="inner">
+    <div class="f-cols">
+      <div class="f-col">
+        <p class="f-h">Contato</p>
+        <a class="f-link" href="mailto:padrielle63@gmail.com">padrielle63@gmail.com</a>
+        <a class="f-link" href="https://wa.me/5521990225337">WhatsApp: (21) 99022-5337</a>
+      </div>
+      <div class="f-col">
+        <p class="f-h">Redes</p>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)">
+          <a class="f-link" href="https://www.linkedin.com/in/adrielle-paixao">LinkedIn</a>
+          <a class="f-link" href="https://medium.com/@coffeenmangos">Medium</a>
+          <a class="f-link" href="https://www.instagram.com/coffeenmangos/">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-legal">
+      <span class="script" style="font-size:48px;color:var(--rosa)">Adrielle Paixão</span>
+      <span class="f-h">Designer e analista de marketing, <span id="yr">2026</span></span>
+    </div>
+  </div></div>
+</footer>
+
+<script>
+const PROJECTS = [
+  { id:'agafarma', nome:'Agafarma', tipo:'Social media', papel:'Designer na Agência Toyz', periodo:'2025—2026', entregas:'Posts, carrosséis e KVs de campanha',
+    resumo:'Desdobramento da identidade visual e de KVs para campanhas de vendas da rede de farmácias, em peças digitais e impressas. Pela agência, também atendi a Univates.',
+    link:'https://www.instagram.com/redeagafarma/', linkLabel:'Ver @redeagafarma no Instagram',
+    imgs:[['aga-protetor-facial','Capa de carrossel sobre protetor facial'],['aga-protetor','Post do protetor solar FPS 60'],['aga-cabelo','Carrossel sobre cuidados com o cabelo'],['aga-energy','Post do energético Upper Energy'],['aga-bronzeado','Post sobre o pós-sol Renagge Solar']] },
+  { id:'higicop', nome:'Higicop', tipo:'Marketing', papel:'Analista de marketing', periodo:'2024—2026', entregas:'Social media, Google Ads e catálogo',
+    resumo:'Social media, design e tráfego pago no Google Ads para uma distribuidora de limpeza e higiene. Participei da revitalização da marca e fiz o catálogo completo, da diagramação ao arquivo para a gráfica.',
+    link:'https://drive.google.com/file/d/13yE9b4ecXrx_w9_XkJ87xK4W_lY6zGtz/view?usp=sharing', linkLabel:'Ver o catálogo completo (PDF)',
+    imgs:[['higi-sbp','Post dos inseticidas SBP'],['higi-ultrafresh','Post dos odorizadores Ultra Fresh'],['higi-claramax','Post do papel higiênico Clara Premium'],['higi-toppaper','Post do papel toalha Top Paper']] },
+  { id:'shlomo', nome:'Shlomo Psicologia', tipo:'Freelance', papel:'Designer e social media', periodo:'Freelance', entregas:'Carrossel, stories e post',
+    resumo:'Primeira semana de conteúdo para o psicanalista Thiago Oliveira: carrossel contando a trajetória dele, stories e post de citação, sobre a identidade azul e mostarda da marca.',
+    dur:140, imgs:[['shlomo-post','Post com citação de Christian Dunker'],['shlomo-carrossel','Carrossel de apresentação em cinco telas'],['shlomo-story','Story de apresentação de Thiago Oliveira']] },
+  { id:'bcast', nome:'BCast Shop', tipo:'E-commerce', papel:'Analista de e-commerce', periodo:'2022—2024', entregas:'Identidade, loja virtual e B2B',
+    resumo:'Reformulei a identidade visual da loja, reorganizei o estoque e melhorei a apresentação dos produtos. O gráfico da Nuvemshop compara um ano antes e um ano depois da minha entrada.',
+    link:'https://www.broadcastshop.com.br/', linkLabel:'Visitar broadcastshop.com.br',
+    imgs:[['bcast-grafico','Gráfico de vendas da Nuvemshop comparando ago/2021–jul/2022 com ago/2023–jul/2024']] },
+  { id:'mduran', nome:'MDuran Fisioterapia', tipo:'Freelance', papel:'Designer', periodo:'Freelance', entregas:'Posts para Instagram',
+    resumo:'Posts para uma clínica de fisioterapia e pilates em Jacarepaguá, divulgando aulas, tratamentos e a aula experimental.',
+    imgs:[['mduran-1','Post de aulas para todas as idades'],['mduran-2','Post sobre dores no pescoço'],['mduran-3','Post sobre drenagem linfática']] },
+  { id:'psicosmo', nome:'Psicosmo Astral', tipo:'Freelance', papel:'Designer', periodo:'Freelance', entregas:'Capas de publicações',
+    resumo:'Capas para um perfil de espiritualidade e autoconhecimento, com verde-escuro, dourado e ilustrações em traço.',
+    imgs:[['psicosmo-1','Capa Despertar espiritual'],['psicosmo-2','Capa Alinhamento cósmico'],['psicosmo-3','Capa Entre céu e terra']] },
+  { id:'coffeenmangos', nome:"Coffee n' Mangos", tipo:'Autoral', papel:'Criação e copywriting', periodo:'2024—2025', entregas:'Posts e textos',
+    resumo:'Perfil de indicações de mangás e cultura geek. Fiz as artes no Photoshop e o copywriting de todas as publicações.',
+    link:'https://www.instagram.com/coffeenmangos/', linkLabel:'Ver @coffeenmangos no Instagram',
+    imgs:[['cnm-cherry','Indicação do mangá Cigarette & Cherry'],['cnm-punpun','Post sobre A solidão de Punpun'],['cnm-belos','Post Belos mangás'],['cnm-tatami','Post sobre Tatami Galaxy']] },
+  { id:'madame-surto', nome:'Madame Surtô', tipo:'Vídeo', papel:'Videomaker', periodo:'2022', entregas:'Captação e edição',
+    resumo:'Captação, edição e produção de vídeos para as redes sociais durante o Carnaval do bar, transformando os principais momentos em material de divulgação.',
+    link:'https://www.instagram.com/msurtobar/', linkLabel:'Ver @msurtobar no Instagram',
+    imgs:[['surto-1','Palco com o letreiro Bloco da Madame'],['surto-2','Bandeira do bloco na entrada do bar'],['surto-3','Drinks no balcão'],['surto-4','Foliã fantasiada dançando'],['surto-5','Público brindando na festa']] }
+];
+const SERVICES = [
+  ['Design gráfico','Posts, carrosséis e stories, desdobramento de identidade visual e KVs para campanhas de vendas e ativações.'],
+  ['Social media','Planejamento de conteúdo e copywriting das publicações, com a comunicação alinhada ao público e à identidade da marca.'],
+  ['Tráfego pago','Gestão de campanhas no Google Ads.'],
+  ['E-commerce','Gestão de plataformas de venda, apresentação de produtos, propostas B2B, atendimento e expedição.'],
+  ['Catálogo e impressos','Banners, materiais promocionais e catálogos, da diagramação ao fechamento dos arquivos para a gráfica.'],
+  ['Vídeo','Captação e edição de vídeos para redes sociais, em eventos e ações da marca.']
+];
+const BOXES = ['#F7CDD0','#F2E3DB','#FBE7EA','#EFDCD5'];
+const STACKS = [['#FFFFFF','#FFC0CB'],['#D9A79A','#FFFFFF'],['#FFC0CB','#C99383'],['#FFFFFF','#E9B3A4']];
+const src = n => 'media/' + n + '.jpg';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Home
+document.getElementById('svc').innerHTML = SERVICES.map(s => `<article class="svc-card"><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+
+// Projetos na home, cada um com o seu carrossel contínuo
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let current = null;
+function marqueeItems(p, pi, hidden) {
+  // repete as peças até encher a faixa, para o loop não ficar com buracos
+  let list = p.imgs.map((im, i) => ({ im, i }));
+  while (list.length < 8) list = list.concat(p.imgs.map((im, i) => ({ im, i })));
+  return list.map((x, k) => {
+    const st = STACKS[(k + pi) % STACKS.length];
+    const first = !hidden && k < p.imgs.length;
+    const attrs = first ? `aria-label="Ampliar: ${esc(x.im[1])}"` : 'tabindex="-1" aria-hidden="true"';
+    return `<button type="button" class="m-item" data-p="${pi}" data-i="${x.i}" ${attrs} style="--c1:${st[0]};--c2:${st[1]}"><span class="stack" aria-hidden="true"></span><img src="${src(x.im[0])}" alt="${first ? esc(x.im[1]) : ''}" loading="lazy"></button>`;
+  }).join('');
+}
+function tagsFor(p) {
+  const ent = p.entregas.split(/,\s*|\s+e\s+/).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
+  const t = [{ txt: p.papel, hi: true }];
+  if (p.periodo !== 'Freelance') t.push({ txt: p.periodo, hi: true });
+  return t.concat(ent.map(txt => ({ txt, hi: false })));
+}
+document.getElementById('projects').innerHTML = PROJECTS.map((p, pi) => {
+  const count = Math.max(8, p.imgs.length);
+  const single = p.imgs.length === 1;
+  return `<article class="proj" id="${p.id}" aria-labelledby="t-${p.id}" style="--bg:${BOXES[pi % BOXES.length]}">
+    <div class="wrap"><div class="inner proj-head">
+        <p class="script" style="font-size:44px;color:var(--cacau-texto)">${esc(p.tipo)}</p>
+        <h3 id="t-${p.id}">${esc(p.nome)}</h3>
+        <p class="proj-sum">${esc(p.resumo)}</p>
+        <ul class="tags" aria-label="Detalhes do projeto">
+          ${tagsFor(p).map(t => `<li class="tag${t.hi ? ' hi' : ''}">${esc(t.txt)}</li>`).join('')}
+        </ul>
+    </div></div>
+    ${single ? `<div class="still"><button type="button" class="m-item-still" data-p="${pi}" data-i="0" aria-label="Ampliar: ${esc(p.imgs[0][1])}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" loading="lazy"></button></div>` : `<div class="marquee${pi % 2 ? ' rev' : ''}" role="region" aria-label="Peças do projeto ${esc(p.nome)}">
+      <div class="marquee-track" style="--dur:${p.dur || count * 6}s">
+        <div class="marquee-group">${marqueeItems(p, pi, false)}</div>
+        <div class="marquee-group" aria-hidden="true">${marqueeItems(p, pi, true)}</div>
+      </div>
+    </div>`}
+    <div class="wrap"><div class="inner proj-foot">
+      ${p.link ? `<a class="ulink" href="${p.link}" style="font-size:16px">${esc(p.linkLabel)}</a>` : ''}
+      ${!single && reduce ? '<p class="label muted">Arraste para o lado para ver todas as peças</p>' : ''}
+    </div></div>
+  </article>`;
+}).join('');
+document.getElementById('projects').addEventListener('click', e => {
+  const b = e.target.closest('.m-item, .m-item-still');
+  if (b) { current = PROJECTS[+b.dataset.p]; openViewer(+b.dataset.i); }
+});
+
+// Visualizador
+const viewer = document.getElementById('viewer'), vImg = document.getElementById('v-img');
+let vIndex = 0, lastFocus = null;
+function showV() { const im = current.imgs[vIndex]; vImg.src = src(im[0]); vImg.alt = im[1]; }
+function openViewer(i) { if (!current) return; lastFocus = document.activeElement; vIndex = i; showV(); viewer.classList.add('open'); document.getElementById('v-close').focus(); }
+function closeViewer() { viewer.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+document.getElementById('v-close').onclick = closeViewer;
+document.getElementById('v-prev').onclick = () => { vIndex = (vIndex - 1 + current.imgs.length) % current.imgs.length; showV(); };
+document.getElementById('v-next').onclick = () => { vIndex = (vIndex + 1) % current.imgs.length; showV(); };
+viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+viewer.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeViewer();
+  if (e.key === 'ArrowLeft') document.getElementById('v-prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('v-next').click();
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
