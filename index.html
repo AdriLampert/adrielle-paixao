@@ -90,11 +90,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* Carrossel em faixa contínua, no movimento do rodapé do Dribbble */
 .marquee{position:relative;overflow:hidden;margin-top:var(--space-5);padding-block:var(--space-5) var(--space-5)}
-.marquee-track{display:flex;width:max-content;animation:marquee var(--dur,40s) linear infinite}
-.marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
+.marquee-track{display:flex;width:max-content;will-change:transform}
 .marquee-group{display:flex;gap:var(--space-5);padding-right:var(--space-5)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marquee.rev .marquee-track{animation-direction:reverse}
+.marquee{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.marquee.dragging{cursor:grabbing}
+.marquee img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.marquee.dragging .m-item{pointer-events:none}
 .m-item{position:relative;flex:none;height:min(400px,56vh);display:block;padding:0}
 .m-item .stack{position:absolute;inset:0;border-radius:16px;pointer-events:none}
 .m-item .stack::before,.m-item .stack::after{content:"";position:absolute;inset:0;border-radius:16px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -278,7 +279,7 @@ const PROJECTS = [
     imgs:[['higi-sbp','Post dos inseticidas SBP'],['higi-ultrafresh','Post dos odorizadores Ultra Fresh'],['higi-claramax','Post do papel higiênico Clara Premium'],['higi-toppaper','Post do papel toalha Top Paper']] },
   { id:'shlomo', nome:'Shlomo Psicologia', tipo:'Freelance', papel:'Designer e social media', periodo:'Freelance', entregas:'Carrossel, stories e post',
     resumo:'Primeira semana de conteúdo para o psicanalista Thiago Oliveira: carrossel contando a trajetória dele, stories e post de citação, sobre a identidade azul e mostarda da marca.',
-    dur:140, imgs:[['shlomo-post','Post com citação de Christian Dunker'],['shlomo-carrossel','Carrossel de apresentação em cinco telas'],['shlomo-story','Story de apresentação de Thiago Oliveira']] },
+    imgs:[['shlomo-post','Post com citação de Christian Dunker'],['shlomo-carrossel','Carrossel de apresentação em cinco telas'],['shlomo-story','Story de apresentação de Thiago Oliveira']] },
   { id:'bcast', nome:'BCast Shop', tipo:'E-commerce', papel:'Analista de e-commerce', periodo:'2022—2024', entregas:'Identidade, loja virtual e B2B',
     resumo:'Reformulei a identidade visual da loja, reorganizei o estoque e melhorei a apresentação dos produtos. O gráfico da Nuvemshop compara um ano antes e um ano depois da minha entrada.',
     link:'https://www.broadcastshop.com.br/', linkLabel:'Visitar broadcastshop.com.br',
@@ -347,7 +348,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map((p, pi) => {
         </ul>
     </div></div>
     ${single ? `<div class="still"><button type="button" class="m-item-still" data-p="${pi}" data-i="0" aria-label="Ampliar: ${esc(p.imgs[0][1])}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" loading="lazy"></button></div>` : `<div class="marquee${pi % 2 ? ' rev' : ''}" role="region" aria-label="Peças do projeto ${esc(p.nome)}">
-      <div class="marquee-track" style="--dur:${p.dur || count * 6}s">
+      <div class="marquee-track">
         <div class="marquee-group">${marqueeItems(p, pi, false)}</div>
         <div class="marquee-group" aria-hidden="true">${marqueeItems(p, pi, true)}</div>
       </div>
@@ -358,8 +359,92 @@ document.getElementById('projects').innerHTML = PROJECTS.map((p, pi) => {
     </div></div>
   </article>`;
 }).join('');
+
+// Carrossel contínuo com arrasto e inércia (estilo roda do iOS).
+// O giro roda no compositor (Web Animations), o JS só ajusta velocidade e posição.
+if (!reduce) {
+  const SPEED = 80;            // px por segundo no giro automático
+  const FRICTION = 0.0028;     // atrito da inércia (por ms); menor = desliza mais
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const ORIGIN = 1e9;          // começa longe do zero para poder girar para trás sem fim
+  const items = [...document.querySelectorAll('.marquee')].map(mq => {
+    const track = mq.querySelector('.marquee-track');
+    const dir = mq.classList.contains('rev') ? -1 : 1;     // 1 = anda para a esquerda
+    mq.querySelectorAll('img').forEach(i => i.setAttribute('draggable', 'false'));
+    const s = { mq, track, base: dir, rate: dir, drag: false, hover: false, half: 0, anim: null,
+                id: null, type: '', startX: 0, startY: 0, startT: 0, moved: false, samples: [] };
+    const build = () => {
+      const half = track.scrollWidth / 2;
+      if (!half || Math.abs(half - s.half) < 1) return;
+      const keep = s.anim ? (s.anim.currentTime % (s.half / SPEED * 1000)) / (s.half / SPEED * 1000) : 0.5;
+      s.half = half;
+      const dur = half / SPEED * 1000;
+      if (s.anim) s.anim.cancel();
+      s.anim = track.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${-half}px,0,0)` }],
+                             { duration: dur, iterations: Infinity });
+      s.anim.currentTime = Math.round(ORIGIN / dur) * dur + keep * dur;
+      s.anim.playbackRate = s.drag ? 0 : s.rate;
+      if (s.drag) s.anim.pause();
+    };
+    build(); new ResizeObserver(build).observe(track);
+    mq.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && canHover) s.hover = true; });
+    mq.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && canHover) s.hover = false; });
+    const down = e => {
+      if (!s.anim || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      s.drag = true; s.moved = false; s.id = e.pointerId; s.type = e.pointerType;
+      s.startX = e.clientX; s.startY = e.clientY;
+      s.anim.pause(); s.startT = s.anim.currentTime;
+      s.samples = [{ t: performance.now(), x: e.clientX }];
+      if (e.pointerType === 'mouse') { try { mq.setPointerCapture(e.pointerId); } catch (_) {} }
+    };
+    const move = e => {
+      if (!s.drag || e.pointerId !== s.id) return;
+      const dx = e.clientX - s.startX, dy = e.clientY - s.startY;
+      if (!s.moved) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { up(e, false); return; }
+        if (Math.abs(dx) < 4) return;
+        s.moved = true; mq.classList.add('dragging');
+      }
+      s.anim.currentTime = s.startT - dx / SPEED * 1000;
+      const now = performance.now();
+      s.samples.push({ t: now, x: e.clientX });
+      while (s.samples.length > 2 && now - s.samples[0].t > 100) s.samples.shift();
+    };
+    const up = (e, fling = true) => {
+      if (!s.drag || (e && e.pointerId !== s.id)) return;
+      s.drag = false; mq.classList.remove('dragging');
+      let rate = 0;
+      if (fling && s.moved && s.samples.length > 1) {
+        const a = s.samples[0], z = s.samples[s.samples.length - 1], dt = (z.t - a.t) / 1000;
+        if (dt > 0 && performance.now() - z.t < 100) rate = -((z.x - a.x) / dt) / SPEED;
+      }
+      s.rate = Math.max(-80, Math.min(80, rate));
+      s.anim.playbackRate = s.rate; s.anim.play();
+      if (s.moved) { mq.dataset.justDragged = '1'; setTimeout(() => delete mq.dataset.justDragged, 60); }
+    };
+    mq.addEventListener('pointerdown', down);
+    mq.addEventListener('pointermove', move);
+    mq.addEventListener('pointerup', up);
+    mq.addEventListener('pointercancel', e => up(e, false));
+    return s;
+  });
+  let last = performance.now();
+  (function tick(now) {
+    const dt = Math.min(now - last, 64); last = now;
+    for (const s of items) {
+      if (s.drag || !s.anim) continue;
+      const target = s.hover ? 0 : s.base;
+      if (Math.abs(s.rate - target) > 0.002) {
+        s.rate = target + (s.rate - target) * Math.exp(-FRICTION * dt);
+        if (s.anim.updatePlaybackRate) s.anim.updatePlaybackRate(s.rate); else s.anim.playbackRate = s.rate;
+      } else if (s.rate !== target) { s.rate = target; s.anim.playbackRate = target; }
+    }
+    requestAnimationFrame(tick);
+  })(last);
+}
 document.getElementById('projects').addEventListener('click', e => {
   const b = e.target.closest('.m-item, .m-item-still');
+  if (b && b.closest('.marquee') && b.closest('.marquee').dataset.justDragged) return;
   if (b) { current = PROJECTS[+b.dataset.p]; openViewer(+b.dataset.i); }
 });
 
